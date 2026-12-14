@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.curioushat.controller.LoginController">
+   <padding>
+      <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+   </padding>
+   <children>
+      <VBox maxWidth="400.0" spacing="14.0" styleClass="card-box">
+         <padding>
+            <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
+         </padding>
+         <children>
+            <VBox alignment="CENTER" spacing="6.0">
+               <children>
+                  <Label style="-fx-font-size: 32px;" text="🎩" />
+                  <HBox alignment="CENTER" spacing="4.0">
+                     <children>
+                        <Label styleClass="brand-curious" text="Curious" />
+                        <Label styleClass="brand-hat" text="Hat" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblModo" maxWidth="1.7976931348623157E308" styleClass="text-muted" text="" textAlignment="CENTER" wrapText="true" />
+               </children>
+            </VBox>
+            <Label fx:id="lblErro" managed="false" maxWidth="1.7976931348623157E308" styleClass="erro-banner" text="" visible="false" wrapText="true" />
+            <Label fx:id="lblSucesso" managed="false" maxWidth="1.7976931348623157E308" styleClass="sucesso-banner" text="" visible="false" wrapText="true" />
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="campo-label" text="E-mail ou Usuário" />
+                  <TextField fx:id="txtUsuario" promptText="seuemail@exemplo.com ou seu nome" />
+               </children>
+            </VBox>
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="campo-label" text="Senha (só para login com e-mail)" />
+                  <PasswordField fx:id="txtSenha" promptText="Sua senha" />
+               </children>
+            </VBox>
+            <Button fx:id="btnEntrar" prefHeight="38.0" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEntrar" styleClass="btn-purple" text="Entrar" />
+            <Button fx:id="btnCadastrar" prefHeight="38.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleIrParaCadastro" styleClass="btn-outline" text="Criar conta" />
+            <Separator />
+            <Button fx:id="btnConvidado" prefHeight="38.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEntrarConvidado" styleClass="btn-outline" text="Entrar como Pessoa Teste (API local)" />
+         </children>
+      </VBox>
+   </children>
+</VBox>

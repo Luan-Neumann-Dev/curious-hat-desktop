@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.curioushat.controller.FeedController">
+   <!-- COLUNA ESQUERDA: Menu Lateral -->
+   <left>
+      <VBox prefWidth="230.0" spacing="10.0" styleClass="sidebar-left" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="18.0" right="18.0" top="20.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <padding>
+                  <Insets bottom="12.0" left="6.0" />
+               </padding>
+               <children>
+                  <Label style="-fx-font-size: 22px;" text="🎩" />
+                  <Label styleClass="brand-curious" text="Curious" />
+                  <Label styleClass="brand-hat" text="Hat" />
+               </children>
+            </HBox>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleInicio" styleClass="nav-pill-active" text="🏠  Página Inicial" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFocarBusca" styleClass="nav-pill" text="🔍  Buscar" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNovoPost" styleClass="nav-pill" text="✎  Novo Hat" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAbaAnonimos" styleClass="nav-pill" text="🎭  Só Anônimos" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Label fx:id="lblUsuarioAtual" styleClass="text-muted" text="Conectado: Pessoa Teste" wrapText="true" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSair" styleClass="btn-outline" text="Sair da conta" />
+         </children>
+      </VBox>
+   </left>
+
+   <!-- COLUNA CENTRAL: Cabeçalho, Feedback, Compositor Rápido, Abas e Cards -->
+   <center>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="header-bar">
+               <padding>
+                  <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+               </padding>
+               <children>
+                  <Label fx:id="lblTituloPagina" styleClass="page-title" text="Página Inicial" />
+                  <ProgressIndicator fx:id="piCarregando" prefHeight="22.0" prefWidth="22.0" visible="false" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtBusca" onKeyReleased="#handleFiltrar" prefWidth="250.0" promptText="🔍 Buscar hats, @vulgos ou #tags..." />
+                  <Button fx:id="btnAtualizar" mnemonicParsing="false" onAction="#handleAtualizar" styleClass="btn-outline" text="↻ Atualizar" />
+               </children>
+            </HBox>
+
+            <!-- Mensagens de sucesso / erro das operações -->
+            <Label fx:id="lblFeedback" managed="false" maxWidth="1.7976931348623157E308" visible="false" wrapText="true" />
+
+            <!-- Caixa de Publicação Rápida -->
+            <VBox spacing="10.0" styleClass="composer-box">
+               <padding>
+                  <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+               </padding>
+               <children>
+                  <HBox alignment="TOP_LEFT" spacing="12.0">
+                     <children>
+                        <Label fx:id="lblAvatarComposer" styleClass="avatar-circle" text="P" />
+                        <TextArea fx:id="txtNovidade" prefHeight="70.0" promptText="Qual as novidades..." wrapText="true" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblErroRapido" managed="false" maxWidth="1.7976931348623157E308" styleClass="erro-banner" text="" visible="false" wrapText="true" />
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <padding>
+                        <Insets left="52.0" />
+                     </padding>
+                     <children>
+                        <CheckBox fx:id="chkAnonimoRapido" onAction="#handleToggleComposerAnonimo" styleClass="check-roxo" text="Modo Anônimo (expira em 24h)" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblContadorRapido" styleClass="text-muted" text="0/280" />
+                        <ComboBox fx:id="cbComunidade" prefWidth="160.0" />
+                        <Button fx:id="btnPostar" mnemonicParsing="false" onAction="#handlePostarRapido" styleClass="btn-purple" text="➤ Postar" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- Abas -->
+            <HBox alignment="CENTER" styleClass="header-bar">
+               <children>
+                  <Button fx:id="btnTabParaVoce" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAbaParaVoce" styleClass="tab-btn-active" text="Para você" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnTabSeguindo" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAbaSeguindo" styleClass="tab-btn" text="Identificados" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnTabAnonimos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAbaAnonimos" styleClass="tab-btn" text="Só anônimos" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+
+            <!-- Feed Rolável -->
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="feedContainer" spacing="0.0" />
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+   </center>
+
+   <!-- COLUNA DIREITA: Filtro por comunidade e status da conexão -->
+   <right>
+      <VBox prefWidth="250.0" spacing="16.0" styleClass="sidebar-right" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="18.0" right="18.0" top="20.0" />
+         </padding>
+         <children>
+            <VBox spacing="10.0" styleClass="card-box">
+               <children>
+                  <Label styleClass="card-title" text="Filtrar por comunidade" />
+                  <VBox fx:id="comunidadesBox" spacing="8.0" />
+               </children>
+            </VBox>
+            <VBox spacing="10.0" styleClass="card-box">
+               <children>
+                  <Label styleClass="card-title" text="Status da Conexão" />
+                  <Label fx:id="lblStatusConexao" styleClass="text-muted" text="Conectando..." wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </right>
+</BorderPane>

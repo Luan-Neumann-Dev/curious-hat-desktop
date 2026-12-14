@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.curioushat.controller.FormController">
+   <content>
+      <VBox alignment="TOP_CENTER">
+         <padding>
+            <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+         </padding>
+         <children>
+            <VBox maxWidth="600.0" spacing="12.0" styleClass="card-box">
+               <padding>
+                  <Insets bottom="24.0" left="26.0" right="26.0" top="22.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label style="-fx-font-size: 22px;" text="🎩" />
+                        <Label fx:id="lblTituloFormulario" styleClass="page-title" text="Novo Hat" />
+                     </children>
+                  </HBox>
+                  <Label styleClass="text-muted" text="Campos com * são obrigatórios." />
+
+                  <!-- 1. Título -->
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="campo-label" text="Título * (5 a 60 caracteres)" />
+                        <TextField fx:id="txtTitulo" promptText="Ex.: Prova de cálculo adiada!" />
+                        <Label fx:id="lblErroTitulo" styleClass="erro-campo" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <!-- 2. Anônimo -->
+                  <CheckBox fx:id="chkAnonimo" onAction="#handleToggleAnonimo" styleClass="check-roxo" text="Publicar como Anônimo (aparece com seu @Vulgo)" />
+
+                  <!-- 3. Nome de exibição -->
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="campo-label" text="Nome de exibição * (3 a 30, letras/números)" />
+                        <TextField fx:id="txtAutor" promptText="Seu nome" />
+                        <Label fx:id="lblErroAutor" styleClass="erro-campo" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <HBox spacing="14.0">
+                     <children>
+                        <!-- 4. Comunidade -->
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="campo-label" text="Comunidade" />
+                              <ComboBox fx:id="cbComunidade" maxWidth="1.7976931348623157E308" />
+                           </children>
+                        </VBox>
+                        <!-- 5. Duração -->
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="campo-label" text="Duração em horas * (1 a 72)" />
+                              <TextField fx:id="txtDuracao" promptText="24" />
+                              <Label fx:id="lblErroDuracao" styleClass="erro-campo" text="" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <!-- 6. Tags -->
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="campo-label" text="Tags (opcional, até 5, formato #tag)" />
+                        <TextField fx:id="txtTags" promptText="#faculdade #provas" />
+                        <Label fx:id="lblErroTags" styleClass="erro-campo" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <!-- 7. Conteúdo -->
+                  <VBox spacing="4.0">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label styleClass="campo-label" text="Conteúdo do Hat * (3 a 280 caracteres)" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="lblContador" styleClass="text-muted" text="0/280" />
+                           </children>
+                        </HBox>
+                        <TextArea fx:id="txtConteudo" prefHeight="110.0" promptText="Qual as novidades..." wrapText="true" />
+                        <Label fx:id="lblErroConteudo" styleClass="erro-campo" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <Label fx:id="lblErroGeral" managed="false" maxWidth="1.7976931348623157E308" visible="false" wrapText="true" />
+
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <ProgressIndicator fx:id="piSalvando" prefHeight="24.0" prefWidth="24.0" visible="false" />
+                        <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#handleCancelar" styleClass="btn-outline" text="Cancelar" />
+                        <Button fx:id="btnSalvar" defaultButton="true" mnemonicParsing="false" onAction="#handleSalvar" styleClass="btn-purple" text="➤ Publicar Hat" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

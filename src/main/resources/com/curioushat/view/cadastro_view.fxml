@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.curioushat.controller.CadastroController">
+   <content>
+      <VBox alignment="TOP_CENTER">
+         <padding>
+            <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+         </padding>
+         <children>
+            <VBox maxWidth="620.0" spacing="12.0" styleClass="card-box">
+               <padding>
+                  <Insets bottom="24.0" left="26.0" right="26.0" top="22.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label style="-fx-font-size: 22px;" text="🎩" />
+                        <Label styleClass="page-title" text="Criar conta no Curious Hat" />
+                     </children>
+                  </HBox>
+                  <Label styleClass="text-muted" text="Todos os campos são obrigatórios. Seu Vulgo aparece quando você posta como anônimo." wrapText="true" />
+
+                  <GridPane hgap="14.0" vgap="4.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                     </columnConstraints>
+                     <children>
+                        <!-- Nome completo / E-mail -->
+                        <Label styleClass="campo-label" text="Nome completo (mín. 5)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtNomeCompleto" promptText="Seu nome completo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label fx:id="lblErroNomeCompleto" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                        <Label styleClass="campo-label" text="E-mail" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtEmail" promptText="nome@dominio.com" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label fx:id="lblErroEmail" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <!-- Nome no site / Vulgo -->
+                        <Label styleClass="campo-label" text="Nome no site (3 a 60)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtNomeNoSite" promptText="Como os outros te veem" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <Label fx:id="lblErroNomeNoSite" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+
+                        <Label styleClass="campo-label-roxo" text="Vulgo secreto (3 a 40)" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtVulgo" promptText="Seu nome no modo anônimo" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label fx:id="lblErroVulgo" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                        <!-- Nascimento -->
+                        <Label styleClass="campo-label" text="Data de nascimento" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        <DatePicker fx:id="dpNascimento" maxWidth="1.7976931348623157E308" promptText="dd/mm/aaaa" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                        <Label fx:id="lblErroNascimento" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+
+                        <!-- Senha / Confirmação -->
+                        <Label styleClass="campo-label" text="Senha (mín. 6)" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                        <PasswordField fx:id="txtSenha" promptText="Crie uma senha" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                        <Label fx:id="lblErroSenha" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+
+                        <Label styleClass="campo-label" text="Confirmar senha" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                        <PasswordField fx:id="txtConfirmacao" promptText="Repita a senha" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                        <Label fx:id="lblErroConfirmacao" styleClass="erro-campo" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                     </children>
+                  </GridPane>
+
+                  <!-- Bio -->
+                  <VBox spacing="4.0">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label styleClass="campo-label" text="Bio (5 a 160)" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                              <Label fx:id="lblContadorBio" styleClass="text-muted" text="0/160" />
+                           </children>
+                        </HBox>
+                        <TextArea fx:id="txtBio" prefHeight="70.0" promptText="Conte um pouco sobre você" wrapText="true" />
+                        <Label fx:id="lblErroBio" styleClass="erro-campo" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <Label fx:id="lblErroGeral" managed="false" maxWidth="1.7976931348623157E308" visible="false" wrapText="true" />
+
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <Button fx:id="btnVoltar" mnemonicParsing="false" onAction="#handleVoltar" prefWidth="150.0" styleClass="btn-outline" text="Voltar ao login" />
+                        <Button fx:id="btnCriar" defaultButton="true" mnemonicParsing="false" onAction="#handleCriar" prefWidth="150.0" styleClass="btn-purple" text="Criar conta" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>
